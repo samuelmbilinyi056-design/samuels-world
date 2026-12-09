@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SAMUEL'S WORLD</title>
+
+    <style>
+        body {
+            background-color: #e6f0ff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+
+        h1 {
+            color: darkblue;
+            animation: welcome 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes welcome {
+            from {
+                transform: scale(1);
+            }
+            to {
+                transform: scale(1.08);
+            }
+        }
+
+        h2 {
+            color: darkred;
+        }
+
+        p {
+            color: black;
+            font-size: 20px;
+        }
+
+        nav {
+            background-color: darkblue;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        img {
+            width: 200px;
+            border-radius: 50%;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        button {
+            background-color: darkblue;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: red;
+            transform: scale(1.1);
+        }
+
+        footer {
+            background-color: darkblue;
+            color: white;
+            padding: 15px;
+            margin-top: 30px;
+            border-radius: 10px;
+        }
+
+        footer p {
+            color: white;
+            font-size: 14px;
+        }
+
+        @media screen and (max-width: 600px) {
+            body {
+                margin: 10px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+                font-size: 14px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            img {
+                max-width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <h1 id="home">WELCOME TO SAMUEL'S WORLD</h1>
+
+    <p>I am learning web design!</p>
+
+    <button onclick="alert('Welcome to Samuel World!')">
+        CLICK HERE
+    </button>
+
+    <h2 id="about">ABOUT ME</h2>
+
+    <img src="samuel.jpg" alt="Samuel's Photo">
+
+    <p>
+        Hello! My name is Samuel.
+        Welcome to my personal website.
+        I am passionate about learning technology
+        and web design.
+    </p>
+
+    <h2>MY WEBSITE</h2>
+
+    <p>
+        Thank you for visiting my website.
+        I am happy to share my world with you!
+    </p>
+
+    <section id="contact">
+
+        <h2>CONTACT ME</h2>
+
+        <p>Thank you for visiting my website!</p>
+
+        <h2>CONNECT WITH ME</h2>
+
+        <p>Follow me on social media:</p>
+
+        <a href="https://www.facebook.com/">Facebook</a>
+        <br><br>
+
+        <a href="https://www.instagram.com/">Instagram</a>
+        <br><br>
+
+        <a href="https://www.tiktok.com/">TikTok</a>
+
+    </section>
+
+    <footer>
+        <p>© 2026 Samuel's World</p>
+        <p>Designed with ❤️ by Samuel</p>
+        <p>All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
