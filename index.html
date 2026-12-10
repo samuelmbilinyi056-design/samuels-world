@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMUEL WORLD | Luxury Hotel Reservations</title>
+<meta name="description" content="Discover luxury hotels, exclusive stays and unforgettable experiences across Tanzania with Samuel World.">
+
+<style>
+:root {
+  --gold: #d4af37;
+  --gold-light: #f5df9b;
+  --black: #080808;
+  --panel: #151515;
+  --white: #f7f3e9;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: Georgia, serif;
+  line-height: 1.7;
+}
+
+a { text-decoration: none; color: inherit; }
+
+header {
+  background: #080808;
+  border-bottom: 1px solid #8d702d;
+  padding: 16px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+nav a {
+  color: var(--gold-light);
+  font-size: 13px;
+}
+
+nav a:hover { color: white; }
+
+/* HERO */
+
+.hero {
+  position: relative;
+  min-height: 450px;
+  aspect-ratio: 16 / 9;
+  max-height: 720px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  background:
+    linear-gradient(#0008,#0009),
+    url("https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1800&q=85")
+    center/cover;
+  border-bottom: 2px solid var(--gold);
+}
+
+.hero-content { max-width: 800px; }
+
+.hero small {
+  color: var(--gold-light);
+  letter-spacing: 5px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 8vw, 85px);
+  color: var(--gold-light);
+  letter-spacing: 5px;
+  line-height: 1.2;
+  margin: 20px 0;
+  text-shadow: 0 5px 20px #000;
+}
+
+.hero p {
+  letter-spacing: 3px;
+  margin-bottom: 30px;
+}
+
+/* BUTTONS */
+
+.gold-button {
+  display: inline-block;
+  background: linear-gradient(110deg,#a77b20,#f5df9b,#b68a32);
+  color: #090909;
+  padding: 14px 25px;
+  border-radius: 3px;
+  border: none;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.gold-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #d4af3755;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 75px 6%;
+  scroll-margin-top: 85px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-title small {
+  color: var(--gold);
+  letter-spacing: 4px;
+}
+
+.section-title h2 {
+  color: var(--gold-light);
+  font-size: clamp(27px,5vw,42px);
+  margin-top: 10px;
+}
+
+.section-title p {
+  color: #aaa;
+  margin-top: 10px;
+}
+
+/* INTRO */
+
+.intro {
+  text-align: center;
+  max-width: 850px;
+  margin: auto;
+}
+
+.intro h2 {
+  color: var(--gold);
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.intro p { color: #bbb; }
+
+/* GALLERY */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 20px;
+}
+
+.gallery-card {
+  background: var(--panel);
+  border: 1px solid #80652c;
+  overflow: hidden;
+  border-radius: 8px;
+  transition: .3s;
+}
+
+.gallery-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold-light);
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-card h3 {
+  color: var(--gold-light);
+  padding: 17px;
+  text-align: center;
+}
+
+/* DESTINATIONS */
+
+.destinations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+  gap: 15px;
+}
+
+.destination {
+  padding: 25px 12px;
+  background: linear-gradient(145deg,#252015,#101010);
+  border: 1px solid #94752e;
+  border-radius: 7px;
+  text-align: center;
+  color: var(--gold-light);
+}
+
+/* BOOKING */
+
+.booking-section {
+  background: linear-gradient(135deg,#15130e,#080808);
+}
+
+.booking-card {
+  max-width: 700px;
+  margin: auto;
+  padding: 35px;
+  background: #111;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  box-shadow: 0 15px 50px #000;
+}
+
+.booking-card h3 {
+  text-align: center;
+  color: var(--gold-light);
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.booking-card > p {
+  color: #aaa;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.booking-card label {
+  display: block;
+  color: var(--gold-light);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  margin: 17px 0 7px;
+}
+
+.booking-card input,
+.booking-card select,
+.booking-card textarea {
+  width: 100%;
+  padding: 14px;
+  background: #1d1d1d;
+  border: 1px solid #80652c;
+  border-radius: 4px;
+  color: white;
+  font-size: 15px;
+}
+
+.booking-card input:focus,
+.booking-card select:focus,
+.booking-card textarea:focus {
+  outline: 1px solid var(--gold-light);
+}
+
+.booking-card textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.booking-card button {
+  width: 100%;
+  margin-top: 25px;
+}
+
+.booking-note {
+  color: var(--gold);
+  font-size: 12px;
+  text-align: center;
+  margin-top: 18px;
+}
+
+/* ABOUT AND CONTACT */
+
+.info-card {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+  padding: 30px;
+  background: #121212;
+  border: 1px solid #80652c;
+  border-radius: 8px;
+}
+
+.info-card h2 {
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+.info-card p { color: #bbb; }
+
+.contact-links {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+footer {
+  padding: 35px 15px;
+  text-align: center;
+  border-top: 1px solid #80652c;
+  background: #050505;
+  color: var(--gold-light);
+}
+
+footer p { font-size: 13px; margin-top: 8px; }
+
+.back-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  background: var(--gold);
+  color: #080808;
+  padding: 12px 16px;
+  border-radius: 50%;
+  font-weight: bold;
+  z-index: 50;
+}
+
+@media(max-width:600px) {
+  header { justify-content: center; }
+  nav { justify-content: center; gap: 12px; }
+  .hero { min-height: 350px; }
+  .hero h1 { letter-spacing: 2px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .booking-card { padding: 22px 16px; }
+  section { padding: 55px 5%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">SAMUEL WORLD</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#hotels">Hotels</a>
+    <a href="#booking">Reservations</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- LUXURY WELCOME -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <small>THE ART OF EXCEPTIONAL HOSPITALITY</small>
+    <h1>SAMUEL WORLD</h1>
+    <p>LUXURY • ELEGANCE • EXCELLENCE</p>
+    <a href="#booking" class="gold-button">
+      RESERVE YOUR STAY
+    </a>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section id="about">
+  <div class="intro">
+    <h2>Welcome to a World of Luxury</h2>
+    <p>
+      Discover extraordinary hospitality, beautiful destinations
+      and exceptional accommodation experiences across Tanzania.
+      At Samuel World, every journey deserves elegance.
+    </p>
+  </div>
+</section>
+
+<!-- HOTEL GALLERY -->
+<section id="hotels">
+  <div class="section-title">
+    <small>DISCOVER EXCELLENCE</small>
+    <h2>Luxury Experiences</h2>
+    <p>Explore beautiful places for your next unforgettable stay.</p>
+  </div>
+
+  <div class="gallery">
+
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85" alt="Luxury hotel">
+      <h3>Luxury Hotels</h3>
+    </div>
+
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=85" alt="Luxury resort">
+      <h3>Private Resorts</h3>
+    </div>
+
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85" alt="Luxury suite">
+      <h3>Royal Suites</h3>
+    </div>
+
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1000&q=85" alt="Beach resort">
+      <h3>Beach Experiences</h3>
+    </div>
+
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section>
+  <div class="section-title">
+    <small>EXPLORE TANZANIA</small>
+    <h2>Our Destinations</h2>
+    <p>Choose where your next journey begins.</p>
+  </div>
+
+  <div class="destinations">
+    <div class="destination">Dar es Salaam</div>
+    <div class="destination">Zanzibar</div>
+    <div class="destination">Arusha</div>
+    <div class="destination">Serengeti</div>
+    <div class="destination">Mwanza</div>
+    <div class="destination">Dodoma</div>
+    <div class="destination">Moshi</div>
+    <div class="destination">Morogoro</div>
+    <div class="destination">Mbeya</div>
+    <div class="destination">Other Tanzania</div>
+  </div>
+</section>
+
+<!-- HOTEL RESERVATION -->
+<section class="booking-section" id="booking">
+  <div class="section-title">
+    <small>EXCLUSIVE PRIVATE RESERVATIONS</small>
+    <h2>Reserve Your Stay</h2>
+    <p>Your extraordinary experience begins here.</p>
+  </div>
+
+  <div class="booking-card">
+    <h3>Luxury Hotel Reservation</h3>
+    <p>Complete your details to request a reservation.</p>
+
+    <form id="hotelBookingForm">
+
+      <label>FULL NAME</label>
+      <input type="text" id="guestName" placeholder="Your full name" required>
+
+      <label>PHONE NUMBER</label>
+      <input type="tel" id="guestPhone" placeholder="+255..." required>
+
+      <label>EMAIL ADDRESS</label>
+      <input type="email" id="guestEmail" placeholder="Your email address" required>
+
+      <label>DESTINATION</label>
+      <select id="hotel" required>
+        <option value="">Choose your destination</option>
+        <option>Dar es Salaam</option>
+        <option>Zanzibar</option>
+        <option>Arusha</option>
+        <option>Serengeti</option>
+        <option>Mwanza</option>
+        <option>Dodoma</option>
+        <option>Moshi</option>
+        <option>Morogoro</option>
+        <option>Mbeya</option>
+        <option>Other Tanzania Destination</option>
+      </select>
+
+      <label>ROOM EXPERIENCE</label>
+      <select id="roomType" required>
+        <option value="">Choose your room</option>
+        <option>Luxury Deluxe Room</option>
+        <option>Premium Ocean View Suite</option>
+        <option>Royal Executive Suite</option>
+        <option>Presidential Private Suite</option>
+        <option>Exclusive Private Villa</option>
+      </select>
+
+      <div class="form-grid">
+        <div>
+          <label>CHECK-IN DATE</label>
+          <input type="date" id="checkin" required>
+        </div>
+        <div>
+          <label>CHECK-OUT DATE</label>
+          <input type="date" id="checkout" required>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label>NUMBER OF GUESTS</label>
+          <input type="number" id="guests" min="1" value="1" required>
+        </div>
+        <div>
+          <label>NUMBER OF ROOMS</label>
+          <input type="number" id="rooms" min="1" value="1" required>
+        </div>
+      </div>
+
+      <label>SPECIAL REQUESTS</label>
+      <textarea id="hotelDetails" placeholder="Tell us your special requirements"></textarea>
+
+      <button class="gold-button" type="submit">
+        REQUEST YOUR RESERVATION
+      </button>
+
+      <p class="booking-note" id="hotelMessage">
+        No online payment. All reservations require manual approval.
+      </p>
+
+    </form>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+  <div class="info-card">
+    <h2>Our Promise</h2>
+    <p>
+      We believe luxury is more than a destination.
+      It is comfort, elegance, attention to detail
+      and unforgettable experiences.
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="info-card">
+    <h2>Contact Samuel World</h2>
+    <p>For enquiries, reservations and special arrangements.</p>
+    <div class="contact-links">
+      <a class="gold-button" href="#booking">Book a Stay</a>
+      <a class="gold-button" href="#home">Back to Home</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h2>SAMUEL WORLD</h2>
+  <p>Luxury • Elegance • Excellence</p>
+  <p>© <span id="year"></span> Samuel World. All Rights Reserved.</p>
+</footer>
+
+<a href="#home" class="back-top">↑</a>
+
+<script>
+// SAMUEL WORLD BOOKING SYSTEM
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+const checkin = document.getElementById("checkin");
+const checkout = document.getElementById("checkout");
+
+const today = new Date();
+const todayString =
+  today.getFullYear() + "-" +
+  String(today.getMonth() + 1).padStart(2, "0") + "-" +
+  String(today.getDate()).padStart(2, "0");
+
+checkin.min = todayString;
+checkout.min = todayString;
+
+checkin.addEventListener("change", function() {
+  checkout.min = checkin.value;
+  if (checkout.value && checkout.value <= checkin.value) {
+    checkout.value = "";
+  }
+});
+
+document.getElementById("hotelBookingForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const name = document.getElementById("guestName").value.trim();
+  const phone = document.getElementById("guestPhone").value.trim();
+  const email = document.getElementById("guestEmail").value.trim();
+  const destination = document.getElementById("hotel").value;
+  const room = document.getElementById("roomType").value;
+  const arrival = checkin.value;
+  const departure = checkout.value;
+  const guests = document.getElementById("guests").value;
+  const rooms = document.getElementById("rooms").value;
+  const details = document.getElementById("hotelDetails").value;
+
+  if (departure <= arrival) {
+    alert("Check-out must be after check-in.");
+    return;
+  }
+
+  // REPLACE WITH YOUR WHATSAPP NUMBER
+  // Tanzania example format: 2557XXXXXXXX
+  const whatsappNumber = "255XXXXXXXXX";
+
+  if (whatsappNumber === "255XXXXXXXXX") {
+    alert("Please add your WhatsApp number in the website code first.");
+    return;
+  }
+
+  const message =
+`SAMUEL WORLD - NEW HOTEL RESERVATION
+
+Guest: ${name}
+Phone: ${phone}
+Email: ${email}
+
+Destination: ${destination}
+Room: ${room}
+
+Check-in: ${arrival}
+Check-out: ${departure}
+
+Guests: ${guests}
+Rooms: ${rooms}
+
+Special requests: ${details}
+
+STATUS: AWAITING MANUAL APPROVAL.
+NO ONLINE PAYMENT.`;
+
+  const whatsappURL =
+    "https://wa.me/" + whatsappNumber +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
+
+  document.getElementById("hotelMessage").textContent =
+    "Your WhatsApp reservation message is ready. Send it to Samuel for review.";
+
+});
+</script>
+
+</body>
+</html>
